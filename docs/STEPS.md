@@ -323,3 +323,25 @@ The rule gains almost a point at the same QoS. The oracle does not move: it uses
 loads above 100 Mbit/s, clipped before, now count. 2.8% of the time (about 40 minutes a day, at peak) the load is
 above 120 Mbit/s and not even 64 chains give acceptable QoS; that time is not counted as a fault of the policy.
 
+**The policy with neighbours that have their own load.** The rule looks only at the load of its own cell, while the
+limits depend on the neighbours. `studies.policy_neighbours` applies it, every 5 minutes with a 50% margin, to the same
+300 days and all the final runs, with three sets of limits: those of neighbours at the same load (as above), the
+cautious ones of neighbours at twice the load, and those of the load ratio of the previous step, which the cells would
+have to share. In each column: saving (Piovesan), time with QoS not acceptable.
+
+| Neighbours' load | Oracle | Same-load limits | Cautious limits | Shared load |
+|---|---|---|---|---|
+| Half of cell 0 | 29.5% | 25.4%, 0 | 23.3%, 0 | 27.5%, 0.02% |
+| Same as cell 0 | 27.6% | 24.8%, 0.05% | 22.7%, 0 | 24.8%, 0.05% |
+| Twice cell 0 | 23.4% | 24.1%, **27.6%** | 21.8%, 0.04% | 21.8%, 0.04% |
+| Independent, each with its own day | 27.8% | 24.8%, 2.4% | **22.7%, 0** | 24.5%, 0.03% |
+
+With neighbours always twice as loaded, the same-load limits are too optimistic and the margin does not cover the
+difference. The cautious limits hold in every case for about 2 points of saving.
+
+In the last row each neighbour has the same mean profile as cell 0 and its own random fluctuation; power and limits are
+interpolated between the simulated ratios with the mean load of the two neighbours. Taking the more loaded neighbour
+and the next simulated ratio up instead, a pessimistic bound, the same-load limits fail 22.7% of the time and the
+cautious ones 0.02%. NS-3 does not simulate the changes of load: finished runs of constant load are combined. The
+limits at half and twice the load come from a coarser grid of loads, and below 10 Mbit/s the same-load runs are used.
+

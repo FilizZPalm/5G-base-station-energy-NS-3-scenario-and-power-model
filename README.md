@@ -106,7 +106,9 @@ Script `studies.final`.*
 **A simple rule gets most of it without knowing the traffic**
 ([steps 11 and 13](docs/STEPS.md#13-final-study-every-cell-picks-its-own-chains)). Every 5 minutes it measures
 the load, adds a 50% margin and keeps the fewest chains that sustain it: -24.8% against -27.6% for an oracle, with
-the QoS unacceptable 0.05% of the time. Deciding every hour is too slow.
+the QoS unacceptable 0.05% of the time. Deciding every hour is too slow. These numbers hold for neighbours as loaded as
+cell 0: with a fluctuating load of their own the QoS is unacceptable 2.4% of the time, and more cautious limits bring
+that below 0.01% for a 22.7% saving (`studies.policy_neighbours`).
 
 ![Saving against time with QoS not acceptable](analysis/figures/policy_tradeoff_final.png)
 
